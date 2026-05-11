@@ -73,6 +73,7 @@ import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.URI;
+import java.security.SecureRandom;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.EnumMap;
@@ -143,7 +144,7 @@ class OkHttpClientTransport implements ConnectionClientTransport, TransportExcep
   private final InetSocketAddress address;
   private final String defaultAuthority;
   private final String userAgent;
-  private final Random random = new Random();
+  private final Random random = new SecureRandom();
   // Returns new unstarted stopwatches
   private final Supplier<Stopwatch> stopwatchFactory;
   private final int initialWindowSize;
